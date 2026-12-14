@@ -1,0 +1,167 @@
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+// Cabeçalho 
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: $espaco-md 5%;
+  background: $cor-primaria;
+  color: $cor-branca;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  &__logo {
+    font-size: $fonte-tamanho-logo;
+    font-weight: bold;
+    color: $cor-branca;
+    text-decoration: none;
+  }
+
+  &__menu {
+    display: flex;
+    gap: $espaco-lg;
+
+    @include ate($bp-mobile) {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      gap: $espaco-sm;
+      padding-top: $espaco-md;
+    }
+  }
+
+  &__link {
+    color: $cor-branca;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__toggle {
+    display: none;
+
+    @include ate($bp-mobile) {
+      &:checked ~ .cabecalho__menu {
+        display: flex;
+      }
+    }
+  }
+
+  &__hamburguer {
+    display: none;
+
+    @include ate($bp-mobile) {
+      display: block;
+      font-size: $fonte-tamanho-hamburguer;
+      cursor: pointer;
+    }
+  }
+}
+
+// Home 
+.home {
+  @include flex-centro;
+  position: relative;
+  min-height: 70vh;
+  text-align: center;
+  color: $cor-branca;
+
+  &__imagem {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.5);
+  }
+
+  &__texto {
+    width: 80%;
+    max-width: 40rem;
+  }
+
+  &__titulo {
+    font-size: $fonte-tamanho-titulo-home;
+    margin-bottom: $espaco-md;
+
+    @include ate($bp-mobile) {
+      font-size: $fonte-tamanho-titulo-home-mobile;
+    }
+  }
+}
+
+// Seção genérica (Sobre, Serviços, Depoimentos, Contato) 
+.secao {
+  @include espacamento-secao;
+  text-align: center;
+
+  &--clara {
+    background: $cor-fundo-claro;
+  }
+
+  &__titulo {
+    font-size: $fonte-tamanho-titulo-secao;
+    margin-bottom: $espaco-lg;
+    color: $cor-primaria;
+  }
+}
+
+// Serviços
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $espaco-lg;
+
+  @include ate($bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include ate($bp-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Depoimentos 
+.depoimentos {
+  display: flex;
+  gap: $espaco-lg;
+
+  @include ate($bp-tablet) {
+    flex-direction: column;
+  }
+}
+
+// Contato
+.contato {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: $espaco-xl;
+  text-align: left;
+
+  @include ate($bp-tablet) {
+    grid-template-columns: 1fr;
+  }
+
+  &__endereco {
+    font-style: normal;
+  }
+
+  &__item {
+    margin-bottom: $espaco-sm;
+  }
+}
+
+// Rodapé
+.rodape {
+  text-align: center;
+  padding: $espaco-lg;
+  background: $cor-primaria-escura;
+  color: $cor-branca;
+}

@@ -1,0 +1,18 @@
+@use 'variaveis' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%;
+}
+
+body {
+  font-family: $fonte-base;
+  line-height: 1.6;
+  color: $cor-texto;
+}

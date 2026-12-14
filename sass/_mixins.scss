@@ -1,0 +1,45 @@
+@use 'variaveis' as *;
+
+// Media query "até X de largura"
+@mixin ate($largura) {
+  @media (max-width: $largura) {
+    @content;
+  }
+}
+
+// Centraliza conteúdo com flexbox
+@mixin flex-centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Botão padrão (cores configuráveis)
+@mixin botao-padrao($fundo: $cor-destaque, $fundo-hover: $cor-destaque-hover) {
+  display: inline-block;
+  margin-top: $espaco-md;
+  padding: $espaco-botao $espaco-lg;
+  background: $fundo;
+  color: $cor-branca;
+  border: none;
+  border-radius: $raio-sm;
+  text-decoration: none;
+  font-size: $fonte-tamanho-base;
+  cursor: pointer;
+
+  &:hover {
+    background: $fundo-hover;
+  }
+}
+
+// Espaçamento interno padrão das seções
+@mixin espacamento-secao($vertical: $espaco-xxl, $horizontal: 10%) {
+  padding: $vertical $horizontal;
+}
+
+// Superfície de card (fundo, padding e borda arredondada)
+@mixin superficie($fundo: $cor-branca) {
+  background: $fundo;
+  padding: $espaco-lg;
+  border-radius: $raio-md;
+}

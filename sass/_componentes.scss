@@ -1,0 +1,52 @@
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+// Botão
+.botao {
+  @include botao-padrao;
+
+  &--formulario {
+    align-self: flex-start;
+  }
+}
+
+// Card de serviço
+.card {
+  @include superficie($cor-branca);
+  box-shadow: 0 $espaco-xxs $espaco-campo $cor-sombra;
+
+  &__titulo {
+    // operador: metade do espaçamento padrão
+    margin-bottom: calc($espaco-md / 2);
+    color: $cor-primaria;
+  }
+}
+
+// Depoimento
+.depoimento {
+  @include superficie($cor-fundo-claro);
+  flex: 1;
+  font-style: italic;
+
+  &__autor {
+    display: block;
+    margin-top: $espaco-sm;
+    font-weight: bold;
+    font-style: normal;
+  }
+}
+
+// Formulário 
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: $espaco-xs;
+
+  &__campo {
+    padding: $espaco-campo;
+    border: 1px solid $cor-borda;
+    border-radius: $raio-sm;
+    font-size: $fonte-tamanho-base;
+    font-family: inherit;
+  }
+}
